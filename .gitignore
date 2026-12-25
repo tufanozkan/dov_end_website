@@ -1,0 +1,21 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+/deploy
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# local env files
+.env*.local
+.env

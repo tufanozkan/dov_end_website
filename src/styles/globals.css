@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B2545;
+  --color-navyDeep: #071930;
+  --color-tealAccent: #00856A;
+  --color-emeraldBright: #00A884;
+  --color-lightGray: #F4F7FA;
+  --color-orangeAccent: #F2741F;
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+    background-color: #FFFFFF;
+    color: #0B2545;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/75 backdrop-blur-md shadow-lg border border-white/30;
+}
+
+.glass-dark {
+  @apply bg-[#0B2545]/75 backdrop-blur-md border border-white/10;
+}
+
+/* Infinite seamless marquee for application & facility gallery */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(calc(-100% - var(--marquee-gap, 1.5rem)));
+  }
+}
+
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+
+/* Subtle Ken Burns ambient motion for hero slides */
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns 22s ease-in-out infinite;
+}
+
+/* Subtle molecular grid overlay */
+.bg-molecular-grid {
+  background-image:
+    radial-gradient(rgba(0, 168, 132, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px, 72px 72px, 72px 72px;
+}
