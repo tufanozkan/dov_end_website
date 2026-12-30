@@ -156,10 +156,10 @@ export default function ProductsPage() {
           )}
         </div>
 
-        <div className="pt-4 border-t border-gray-100 grid grid-cols-2 gap-2.5">
+        <div className="pt-4 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <Link
             href={buildContactHref('quote', product.code, cCopy.shortTitle)}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-orangeAccent hover:bg-orangeAccent/90 text-white text-xs font-bold shadow-sm hover:shadow-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-orangeAccent hover:bg-orangeAccent/90 text-white text-xs font-bold shadow-sm hover:shadow-md transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent"
           >
             <FileText size={14} aria-hidden="true" />
             <span>{t('products.btnQuote')}</span>
@@ -167,7 +167,7 @@ export default function ProductsPage() {
 
           <Link
             href={buildContactHref('question', product.code, cCopy.shortTitle)}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-tealAccent/40 text-tealAccent hover:bg-tealAccent hover:text-white text-xs font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tealAccent"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-tealAccent/40 text-tealAccent hover:bg-tealAccent hover:text-white text-xs font-bold transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tealAccent"
           >
             <HelpCircle size={14} aria-hidden="true" />
             <span>{t('products.btnQuestion')}</span>
@@ -187,7 +187,7 @@ export default function ProductsPage() {
       </Head>
 
       {/* HERO HEADER */}
-      <section className="relative py-20 px-4 sm:px-6 lg:px-8 text-center">
+      <section className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 text-center">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -257,7 +257,7 @@ export default function ProductsPage() {
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-navy/60 mb-4 text-center sm:text-left">
               {t('products.selectGroupHint')}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {PRODUCT_CATEGORIES.map((cat) => {
                 const Icon = ICON_MAP[cat.icon] || FlaskConical;
                 const copy = cat[language] || cat.tr;
@@ -326,7 +326,7 @@ export default function ProductsPage() {
             </div>
           </div>
 
-          <div ref={listSectionRef} className="scroll-mt-24">
+          <div ref={listSectionRef} className="scroll-mt-24 sm:scroll-mt-28">
             <AnimatePresence mode="wait">
               {searchQuery.trim() ? (
                 <motion.div
@@ -379,11 +379,10 @@ export default function ProductsPage() {
               ) : activeCategory ? (
                 <motion.div
                   key={activeCategory.id}
-                  initial={{ opacity: 0, height: 0, y: 16 }}
-                  animate={{ opacity: 1, height: 'auto', y: 0 }}
-                  exit={{ opacity: 0, height: 0, y: -12 }}
-                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="bg-white rounded-3xl p-6 sm:p-8 border border-navy/10 shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>

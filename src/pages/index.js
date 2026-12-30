@@ -56,81 +56,85 @@ export default function HomePage() {
         />
       </Head>
 
-      {/* 1. HERO SECTION (transparent over AmbientHeroBackground) */}
-      <section className="relative min-h-[82vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 py-20">
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-emeraldBright text-xs sm:text-sm font-semibold tracking-wide mb-6"
-          >
-            <Leaf size={15} aria-hidden="true" />
-            <span>{t('home.heroBadge')}</span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1]"
-          >
-            {t('home.heroTitlePrefix')}{' '}
-            <span className="block mt-2 bg-gradient-to-r from-emeraldBright via-[#4fd1b5] to-orangeAccent bg-clip-text text-transparent">
-              {t('home.heroTitleHighlight')}
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.22 }}
-            className="mt-6 text-base sm:text-lg md:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed"
-          >
-            {t('home.heroSubtitle')}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.34 }}
-            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <Link
-              href="/products"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-orangeAccent hover:bg-orangeAccent/90 text-white font-bold text-sm sm:text-base shadow-xl hover:shadow-orangeAccent/30 transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent"
+      {/* 1. HERO SECTION (transparent over AmbientHeroBackground, blending seamlessly into bg-navy) */}
+      <section className="relative min-h-[calc(100svh-5rem)] sm:min-h-[calc(100svh-6rem)] flex flex-col justify-between text-center">
+        <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 sm:pb-12">
+          <div className="max-w-5xl mx-auto w-full">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-emeraldBright text-xs sm:text-sm font-semibold tracking-wide mb-6"
             >
-              <span>{t('home.heroCtaProducts')}</span>
-              <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+              <Leaf size={15} aria-hidden="true" />
+              <span>{t('home.heroBadge')}</span>
+            </motion.div>
 
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emeraldBright"
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.1 }}
+              className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.12]"
             >
-              <span>{t('home.heroCtaQuote')}</span>
-            </Link>
-          </motion.div>
+              {t('home.heroTitlePrefix')}{' '}
+              <span className="block mt-2 bg-gradient-to-r from-emeraldBright via-[#4fd1b5] to-orangeAccent bg-clip-text text-transparent">
+                {t('home.heroTitleHighlight')}
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.22 }}
+              className="mt-5 sm:mt-6 text-base sm:text-lg md:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed"
+            >
+              {t('home.heroSubtitle')}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.34 }}
+              className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4"
+            >
+              <Link
+                href="/products"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-orangeAccent hover:bg-orangeAccent/90 text-white font-bold text-sm sm:text-base shadow-xl hover:shadow-orangeAccent/30 transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent"
+              >
+                <span>{t('home.heroCtaProducts')}</span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+
+              <Link
+                href="/contact"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emeraldBright"
+              >
+                <span>{t('home.heroCtaQuote')}</span>
+              </Link>
+            </motion.div>
+          </div>
         </div>
 
-        {/* Bouncing Scroll Indicator */}
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60 text-xs tracking-widest uppercase"
-        >
-          <span>{t('home.scrollHint')}</span>
-          <div className="w-[2px] h-8 bg-gradient-to-b from-emeraldBright to-transparent rounded-full" />
-        </motion.div>
+        {/* Bouncing Scroll Indicator — seamlessly merges into bg-navy below */}
+        <div className="w-full pt-8 pb-6 bg-gradient-to-b from-transparent via-navy/85 to-navy flex justify-center">
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex flex-col items-center gap-2 text-white/70 text-xs tracking-widest uppercase"
+          >
+            <span>{t('home.scrollHint')}</span>
+            <div className="w-[2px] h-8 bg-gradient-to-b from-emeraldBright to-transparent rounded-full" />
+          </motion.div>
+        </div>
       </section>
 
-      {/* 2. CERTIFICATE & STANDARD TRUST BADGE STRIP (moved directly up under Hero) */}
-      <section className="relative z-20 bg-navy py-10 border-y border-white/10">
+      {/* 2. CERTIFICATE & STANDARD TRUST BADGE STRIP */}
+      <section className="relative z-20 bg-navy py-10 border-t border-white/10 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-emeraldBright mb-6">
             {t('home.certTitle')}
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+          <div className="flex flex-wrap justify-center gap-3 lg:grid lg:grid-cols-7">
             {certs.map((cert, idx) => (
               <motion.div
                 key={idx}
@@ -138,7 +142,7 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="group flex flex-col items-center justify-center text-center px-3 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emeraldBright/50 transition-all duration-300"
+                className="group w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.5rem)] lg:w-auto flex flex-col items-center justify-center text-center px-3 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emeraldBright/50 transition-all duration-300"
               >
                 <Award
                   size={20}
@@ -317,7 +321,7 @@ export default function HomePage() {
                 <img
                   src="/images/galvaniz-steel.jpg"
                   alt="Yeşil Kimya 2026 Galvaniz Çözümleri"
-                  className="w-full h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-64 sm:h-96 lg:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navyDeep/85 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3 glass-dark rounded-2xl p-4">

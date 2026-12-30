@@ -25,7 +25,7 @@ export default function AmbientHeroBackground({ videoSrc = null }) {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 h-[88vh] z-0 overflow-hidden bg-navyDeep pointer-events-none select-none"
+      className="fixed inset-0 z-0 overflow-hidden bg-navy pointer-events-none select-none"
       aria-hidden="true"
     >
       {videoSrc ? (
@@ -53,8 +53,8 @@ export default function AmbientHeroBackground({ videoSrc = null }) {
         </AnimatePresence>
       )}
 
-      {/* Deep Navy + Green Chemistry Teal atmospheric gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-navyDeep/85 via-navy/75 to-navyDeep/95" />
+      {/* Deep Navy + Green Chemistry Teal atmospheric gradient overlay blending seamlessly into bg-navy */}
+      <div className="absolute inset-0 bg-gradient-to-b from-navyDeep/85 via-navy/80 to-navy" />
       <div className="absolute inset-0 bg-molecular-grid opacity-60" />
 
       {/* Subtle ambient teal & orange glow orbs */}

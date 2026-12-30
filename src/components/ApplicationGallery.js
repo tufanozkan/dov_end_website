@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '@/utils/LanguageContext';
@@ -7,6 +8,11 @@ export default function ApplicationGallery() {
   const { t } = useLanguage();
   const items = t('home.galleryItems');
   const [selectedIndex, setSelectedIndex] = useState(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const closeLightbox = useCallback(() => setSelectedIndex(null), []);
   const showPrev = useCallback(() => {
@@ -44,7 +50,7 @@ export default function ApplicationGallery() {
           key={`${trackPrefix}-${idx}`}
           type="button"
           onClick={() => setSelectedIndex(idx)}
-          className="group/card relative w-80 sm:w-96 h-60 rounded-2xl overflow-hidden bg-navy shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 shrink-0 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent"
+          className="group/card relative w-64 sm:w-80 md:w-96 h-48 sm:h-56 md:h-60 rounded-2xl overflow-hidden bg-navy shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 shrink-0 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent"
         >
           <img
             src={item.src}
@@ -93,84 +99,117 @@ export default function ApplicationGallery() {
 
       {/* Seamless Dual-Track Marquee with Edge Fades */}
       <div className="relative group flex gap-6 overflow-hidden py-4">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 md:w-28 bg-gradient-to-r from-white to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 md:w-28 bg-gradient-to-l from-white to-transparent z-10" />
         {renderTrack('a')}
         {renderTrack('b')}
       </div>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {selectedIndex !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeLightbox}
-            className="fixed inset-0 z-50 bg-navyDeep/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
-            role="dialog"
-            aria-modal="true"
-          >
-            <button
-              type="button"
-              onClick={closeLightbox}
-              className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-              aria-label={t('home.galleryClose')}
-            >
-              <X size={24} />
-            </button>
+      {/* Lightbox Modal rendered in Portal above Navbar & Footer */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {selectedIndex !== null && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={closeLightbox}
+                className="fixed inset-0 z-[100] bg-navyDeep/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
+                role="dialog"
+                aria-modal="true"
+                aria-label={items[selectedIndex].title}
+              >
+                <button
+                  type="button"
+                  onClick={closeLightbox}
+                  className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 p-2.5 sm:p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent"
+                  aria-label={t('home.galleryClose')}
+                >
+                  <X size={24} />
+                </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                showPrev();
-              }}
-              className="absolute left-4 sm:left-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-              aria-label={t('home.galleryPrev')}
-            >
-              <ChevronLeft size={28} />
-            </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showPrev();
+                  }}
+                  className="hidden sm:flex absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent"
+                  aria-label={t('home.galleryPrev')}
+                >
+                  <ChevronLeft size={28} />
+                </button>
 
-            <motion.div
-              key={selectedIndex}
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-w-4xl w-full flex flex-col items-center"
-            >
-              <img
-                src={items[selectedIndex].src}
-                alt={items[selectedIndex].title}
-                className="max-h-[75vh] w-auto rounded-2xl shadow-2xl border border-white/15 object-contain"
-              />
-              <div className="mt-4 text-center">
-                <span className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-tealAccent text-white mb-2">
-                  {items[selectedIndex].tag}
-                </span>
-                <p className="text-white text-lg font-bold">{items[selectedIndex].title}</p>
-                <p className="text-gray-400 text-xs mt-1">
-                  {selectedIndex + 1} / {items.length}
-                </p>
-              </div>
-            </motion.div>
+                <motion.div
+                  key={selectedIndex}
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{ duration: 0.25 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-full max-w-4xl sm:px-14 flex flex-col items-center"
+                >
+                  <img
+                    src={items[selectedIndex].src}
+                    alt={items[selectedIndex].title}
+                    className="max-h-[62vh] sm:max-h-[74vh] max-w-full w-auto rounded-2xl shadow-2xl border border-white/15 object-contain"
+                  />
+                  <div className="mt-4 text-center px-2">
+                    <span className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-tealAccent text-white mb-2">
+                      {items[selectedIndex].tag}
+                    </span>
+                    <p className="text-white text-base sm:text-lg font-bold">
+                      {items[selectedIndex].title}
+                    </p>
+                    <p className="text-gray-400 text-xs mt-1">
+                      {selectedIndex + 1} / {items.length}
+                    </p>
+                  </div>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                showNext();
-              }}
-              className="absolute right-4 sm:right-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-              aria-label={t('home.galleryNext')}
-            >
-              <ChevronRight size={28} />
-            </button>
-          </motion.div>
+                  {/* Mobile Prev / Next controls */}
+                  <div className="flex sm:hidden items-center justify-center gap-4 mt-4">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        showPrev();
+                      }}
+                      className="p-3 rounded-full bg-white/15 active:bg-white/25 text-white transition-colors cursor-pointer"
+                      aria-label={t('home.galleryPrev')}
+                    >
+                      <ChevronLeft size={24} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        showNext();
+                      }}
+                      className="p-3 rounded-full bg-white/15 active:bg-white/25 text-white transition-colors cursor-pointer"
+                      aria-label={t('home.galleryNext')}
+                    >
+                      <ChevronRight size={24} />
+                    </button>
+                  </div>
+                </motion.div>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showNext();
+                  }}
+                  className="hidden sm:flex absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent"
+                  aria-label={t('home.galleryNext')}
+                >
+                  <ChevronRight size={28} />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

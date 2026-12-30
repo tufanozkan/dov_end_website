@@ -16,7 +16,7 @@ export default function GizlilikPage() {
         <meta name="robots" content="noindex, follow" />
       </Head>
 
-      <section className="bg-navy py-20 border-b border-white/10">
+      <section className="bg-navy py-14 sm:py-20 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -74,13 +74,13 @@ export default function GizlilikPage() {
           <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
             <Link
               href="/kvkk"
-              className="inline-flex items-center justify-center px-8 py-3 bg-tealAccent hover:bg-tealAccent/90 text-white font-semibold rounded-xl shadow-lg transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 bg-tealAccent hover:bg-tealAccent/90 text-white font-semibold rounded-xl shadow-lg transition-all"
             >
               {t('gizlilik.ctaKvkk')}
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center px-8 py-3 border-2 border-orangeAccent text-orangeAccent font-semibold rounded-xl hover:bg-orangeAccent hover:text-white transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 border-2 border-orangeAccent text-orangeAccent font-semibold rounded-xl hover:bg-orangeAccent hover:text-white transition-all"
             >
               {t('gizlilik.ctaContact')}
             </Link>

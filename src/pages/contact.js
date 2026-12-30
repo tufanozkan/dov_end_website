@@ -189,7 +189,7 @@ export default function ContactPage() {
       )}
 
       {/* Page Header */}
-      <section className="bg-navy py-20 border-b border-white/10 relative overflow-hidden">
+      <section className="bg-navy py-14 sm:py-20 border-b border-white/10 relative overflow-hidden">
         <div className="absolute inset-0 bg-molecular-grid opacity-40 pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.h1
@@ -211,7 +211,7 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Grid */}
-      <section className="py-16 bg-lightGray">
+      <section className="py-12 sm:py-16 bg-lightGray overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left Info Panel */}
@@ -221,7 +221,7 @@ export default function ContactPage() {
               transition={{ duration: 0.5 }}
               className="lg:col-span-5 space-y-6"
             >
-              <div className="bg-navy text-white rounded-3xl p-8 shadow-xl relative overflow-hidden">
+              <div className="bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
                 <div className="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-tealAccent/20 blur-2xl pointer-events-none" />
                 <h2 className="text-2xl font-bold mb-6">{t('contact.infoTitle')}</h2>
 
@@ -334,7 +334,7 @@ export default function ContactPage() {
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-navy/5"
+              className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl border border-navy/5"
             >
               <h2 className="text-2xl font-extrabold text-navy mb-2">{t('contact.formTitle')}</h2>
 
@@ -345,7 +345,7 @@ export default function ContactPage() {
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
-                    className={`mb-6 mt-3 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border text-xs sm:text-sm font-semibold ${
+                    className={`mb-6 mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 px-4 py-3 rounded-2xl border text-xs sm:text-sm font-semibold ${
                       prefillInfo.type === 'quote'
                         ? 'bg-orangeAccent/10 border-orangeAccent/30 text-orangeAccent'
                         : 'bg-tealAccent/10 border-tealAccent/30 text-tealAccent'

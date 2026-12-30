@@ -29,17 +29,17 @@ export default function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-lg border-b border-navy/10 shadow-sm"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-24 sm:h-28">
-          {/* Logo (2x larger for crisp corporate presence) */}
+        <div className="flex items-center justify-between h-20 sm:h-24">
+          {/* Corporate Logo */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent rounded-lg py-1"
+            className="flex items-center gap-3 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent rounded-lg py-1"
             onClick={() => setMobileMenuOpen(false)}
           >
             <img
               src="/logos/dov-logo.png"
-              alt="DOV Endüstriyel Logo"
-              className="h-20 sm:h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              alt="DOV Endüstriyel Bakım Kimyasalları San. ve Tic. A.Ş."
+              className="h-14 sm:h-[76px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </Link>
 
@@ -112,7 +112,7 @@ export default function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden bg-white border-t border-navy/10 shadow-lg"
+            className="md:hidden overflow-y-auto max-h-[calc(100vh-5rem)] bg-white border-t border-navy/10 shadow-lg"
           >
             <div className="px-4 py-4 space-y-2">
               {navItems.map((item) => {

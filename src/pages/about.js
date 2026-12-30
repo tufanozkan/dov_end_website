@@ -21,7 +21,7 @@ export default function AboutPage() {
       </Head>
 
       {/* HERO HEADER (over AmbientHeroBackground) */}
-      <section className="relative py-20 px-4 sm:px-6 lg:px-8 text-center">
+      <section className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 text-center">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -53,9 +53,9 @@ export default function AboutPage() {
       </section>
 
       {/* CORPORATE PROFILE + MISSION / VISION / QUALITY */}
-      <section className="relative z-20 py-20 bg-white rounded-t-3xl shadow-2xl">
+      <section className="relative z-20 py-14 sm:py-20 bg-white rounded-t-3xl shadow-2xl overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-14 sm:mb-20">
             {/* Image with glow orb */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -69,7 +69,7 @@ export default function AboutPage() {
                 <img
                   src="/images/hero-facility.jpg"
                   alt="DOV Endüstriyel Üretim Tesisi"
-                  className="w-full h-[460px] object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-64 sm:h-96 lg:h-[460px] object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
             </motion.div>

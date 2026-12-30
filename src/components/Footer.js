@@ -8,26 +8,21 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy text-gray-300 border-t border-white/10 relative z-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Column 1: Brand */}
           <div className="space-y-4">
-            <div className="inline-block bg-white/95 px-3.5 py-2 rounded-xl shadow-sm">
+            <Link
+              href="/"
+              className="inline-block bg-white/95 px-4 py-2.5 rounded-xl shadow-sm hover:bg-white transition-colors"
+            >
               <img
                 src="/logos/dov-logo.png"
-                alt="DOV Endüstriyel"
-                className="h-10 w-auto object-contain"
+                alt="DOV Endüstriyel Bakım Kimyasalları San. ve Tic. A.Ş."
+                className="h-14 sm:h-16 w-auto object-contain"
               />
-            </div>
+            </Link>
             <p className="text-sm text-gray-400 leading-relaxed">{t('footer.desc')}</p>
-            <div className="flex flex-wrap gap-2 pt-1">
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-tealAccent/20 text-emeraldBright border border-tealAccent/30">
-                ISO 9001:2015
-              </span>
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-tealAccent/20 text-emeraldBright border border-tealAccent/30">
-                ISO 14001:2015
-              </span>
-            </div>
           </div>
 
           {/* Column 2: Contact Info */}
@@ -90,16 +85,6 @@ export default function Footer() {
               <li>
                 <Link href="/contact" className="hover:text-emeraldBright transition-colors">
                   {t('nav.contact')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/kvkk" className="hover:text-emeraldBright transition-colors">
-                  {t('footer.kvkk')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/gizlilik" className="hover:text-emeraldBright transition-colors">
-                  {t('footer.privacy')}
                 </Link>
               </li>
             </ul>

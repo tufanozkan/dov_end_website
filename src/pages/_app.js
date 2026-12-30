@@ -13,7 +13,7 @@ export default function App({ Component, pageProps, router }) {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen flex flex-col relative">
+      <div className="min-h-screen flex flex-col relative overflow-x-clip">
         {showAmbientHeroBg && <AmbientHeroBackground />}
 
         <Navbar />
@@ -25,7 +25,7 @@ export default function App({ Component, pageProps, router }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="flex-grow pt-24 sm:pt-28 relative z-10"
+            className="flex-grow pt-20 sm:pt-24 relative z-10"
           >
             <Component {...pageProps} />
           </motion.main>

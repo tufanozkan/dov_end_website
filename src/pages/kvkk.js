@@ -16,7 +16,7 @@ export default function KvkkPage() {
         <meta name="robots" content="noindex, follow" />
       </Head>
 
-      <section className="bg-navy py-20 border-b border-white/10">
+      <section className="bg-navy py-14 sm:py-20 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -72,13 +72,13 @@ export default function KvkkPage() {
           <div className="flex flex-col sm:flex-row items-center gap-4 pt-4">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center px-8 py-3 bg-orangeAccent hover:bg-orangeAccent/90 text-white font-semibold rounded-xl shadow-lg transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 bg-orangeAccent hover:bg-orangeAccent/90 text-white font-semibold rounded-xl shadow-lg transition-all"
             >
               {t('kvkk.ctaContact')}
             </Link>
             <Link
               href="/gizlilik"
-              className="inline-flex items-center justify-center px-8 py-3 border-2 border-tealAccent text-tealAccent font-semibold rounded-xl hover:bg-tealAccent hover:text-white transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 border-2 border-tealAccent text-tealAccent font-semibold rounded-xl hover:bg-tealAccent hover:text-white transition-all"
             >
               {t('kvkk.ctaPrivacy')}
             </Link>
