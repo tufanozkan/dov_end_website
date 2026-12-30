@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { Fragment, useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles,
@@ -36,9 +36,23 @@ const ICON_MAP = {
 export default function ProductsPage() {
   const router = useRouter();
   const { language, t } = useLanguage();
-  const [activeCategoryId, setActiveCategoryId] = useState(PRODUCT_CATEGORIES[0].id);
+  const [activeCategoryId, setActiveCategoryId] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const listSectionRef = useRef(null);
+  const categoryButtonRefs = useRef({});
+
+  const scrollCategoryIntoViewIfNeeded = (id, force = false) => {
+    requestAnimationFrame(() => {
+      const el = categoryButtonRefs.current[id];
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const topOffset = window.innerWidth >= 640 ? 112 : 96;
+      const needsScroll =
+        force || rect.top < topOffset - 12 || rect.top > window.innerHeight * 0.52;
+      if (needsScroll) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  };
 
   useEffect(() => {
     if (!router.isReady) return;
@@ -48,6 +62,7 @@ export default function ProductsPage() {
       if (exists) {
         setActiveCategoryId(catParam);
         setSearchQuery('');
+        setTimeout(() => scrollCategoryIntoViewIfNeeded(catParam, true), 150);
       }
     }
   }, [router.isReady, router.query.category]);
@@ -59,15 +74,8 @@ export default function ProductsPage() {
       return;
     }
     setActiveCategoryId(id);
-    setTimeout(() => {
-      listSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 120);
+    setTimeout(() => scrollCategoryIntoViewIfNeeded(id), 80);
   };
-
-  const activeCategory = useMemo(
-    () => PRODUCT_CATEGORIES.find((c) => c.id === activeCategoryId) || null,
-    [activeCategoryId]
-  );
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLocaleLowerCase(language === 'en' ? 'en-US' : 'tr-TR');
@@ -251,179 +259,189 @@ export default function ProductsPage() {
       </section>
 
       {/* INTERACTIVE CATALOG */}
-      <section className="relative z-20 bg-lightGray rounded-t-3xl shadow-2xl py-14 min-h-[60vh]">
+      <section className="relative z-20 bg-lightGray rounded-t-3xl shadow-2xl py-12 sm:py-14 min-h-[60vh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-navy/60 mb-4 text-center sm:text-left">
-              {t('products.selectGroupHint')}
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {PRODUCT_CATEGORIES.map((cat) => {
-                const Icon = ICON_MAP[cat.icon] || FlaskConical;
-                const copy = cat[language] || cat.tr;
-                const isSelected = !searchQuery.trim() && activeCategoryId === cat.id;
-
-                return (
-                  <motion.button
-                    key={cat.id}
-                    type="button"
-                    whileHover={{ y: -3 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => handleSelectCategory(cat.id)}
-                    className={`relative text-left rounded-2xl p-5 border transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent ${
-                      isSelected
-                        ? 'bg-navy text-white border-navy shadow-xl ring-2 ring-orangeAccent/70'
-                        : 'bg-white text-navy border-navy/10 hover:border-tealAccent/50 shadow-sm hover:shadow-md'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-2 mb-3">
-                      <div
-                        className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
-                          isSelected
-                            ? 'bg-tealAccent text-white'
-                            : cat.greenChemistry
-                              ? 'bg-tealAccent/15 text-tealAccent'
-                              : 'bg-lightGray text-navy'
-                        }`}
-                      >
-                        <Icon size={21} aria-hidden="true" />
-                      </div>
-
-                      <span
-                        className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
-                          cat.greenChemistry
-                            ? isSelected
-                              ? 'bg-emeraldBright text-navyDeep'
-                              : 'bg-tealAccent/15 text-tealAccent border border-tealAccent/30'
-                            : isSelected
-                              ? 'bg-white/15 text-white'
-                              : 'bg-lightGray text-navy/70'
-                        }`}
-                      >
-                        {copy.badge}
-                      </span>
-                    </div>
-
-                    <h2
-                      className={`font-bold text-sm sm:text-base leading-snug mb-1.5 ${
-                        isSelected ? 'text-white' : 'text-navy'
-                      }`}
-                    >
-                      {copy.title}
+          <AnimatePresence mode="wait">
+            {searchQuery.trim() ? (
+              <motion.div
+                key="search-results"
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28 }}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6 bg-white rounded-2xl p-5 border border-navy/10 shadow-sm">
+                  <div>
+                    <h2 className="text-xl font-extrabold text-navy">
+                      {t('products.searchResultsLabel')}: “{searchQuery}”
                     </h2>
-
-                    <div
-                      className={`mt-3 flex items-center justify-between text-xs font-semibold ${
-                        isSelected ? 'text-emeraldBright' : 'text-tealAccent'
-                      }`}
-                    >
-                      <span>{isSelected ? t('products.hideGroup') : t('products.showGroup')}</span>
-                      {isSelected ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                    </div>
-                  </motion.button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div ref={listSectionRef} className="scroll-mt-24 sm:scroll-mt-28">
-            <AnimatePresence mode="wait">
-              {searchQuery.trim() ? (
-                <motion.div
-                  key="search-results"
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-6 bg-white rounded-2xl p-5 border border-navy/10">
-                    <div>
-                      <h2 className="text-xl font-extrabold text-navy">
-                        {t('products.searchResultsLabel')}: “{searchQuery}”
-                      </h2>
-                      <p className="text-sm text-gray-500">
-                        {searchResults.length} {t('products.productsCountSuffix')}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery('')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-lightGray hover:bg-navy hover:text-white text-xs font-bold text-navy transition-colors cursor-pointer"
-                    >
-                      <X size={14} />
-                      <span>{t('products.searchClear')}</span>
-                    </button>
+                    <p className="text-sm text-gray-500">
+                      {searchResults.length} {t('products.productsCountSuffix')}
+                    </p>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-lightGray hover:bg-navy hover:text-white text-xs font-bold text-navy transition-colors cursor-pointer"
+                  >
+                    <X size={14} />
+                    <span>{t('products.searchClear')}</span>
+                  </button>
+                </div>
 
-                  {searchResults.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                      {searchResults.map(({ product, category }, idx) =>
-                        renderProductCard(product, category, idx)
-                      )}
-                    </div>
-                  ) : (
-                    <div className="bg-white rounded-3xl p-12 text-center border border-navy/10 shadow-sm">
-                      <p className="text-gray-600 max-w-lg mx-auto mb-6">
-                        {t('products.noResults')}
-                      </p>
-                      <Link
-                        href="/contact"
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-orangeAccent hover:bg-orangeAccent/90 text-white text-sm font-bold transition-colors"
-                      >
-                        <span>{t('products.customFormulaCta')}</span>
-                        <ArrowRight size={16} />
-                      </Link>
-                    </div>
-                  )}
-                </motion.div>
-              ) : activeCategory ? (
-                <motion.div
-                  key={activeCategory.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <div className="bg-white rounded-3xl p-6 sm:p-8 border border-navy/10 shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2 mb-2">
-                        {activeCategory.greenChemistry && (
-                          <span className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-tealAccent/15 text-tealAccent border border-tealAccent/30">
-                            <Leaf size={13} aria-hidden="true" />
-                            {(activeCategory[language] || activeCategory.tr).badge}
-                          </span>
-                        )}
-                        <span className="text-xs font-semibold text-gray-500">
-                          {activeCategory.products.length} {t('products.productsCountSuffix')}
-                        </span>
-                      </div>
-                      <h2 className="text-2xl sm:text-3xl font-extrabold text-navy">
-                        {(activeCategory[language] || activeCategory.tr).title}
-                      </h2>
-                      <p className="mt-1.5 text-sm sm:text-base text-gray-600 max-w-3xl">
-                        {(activeCategory[language] || activeCategory.tr).subtitle}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveCategoryId(null)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-lightGray hover:bg-navy hover:text-white text-xs font-bold text-navy transition-colors self-start md:self-center shrink-0 cursor-pointer"
-                    >
-                      <ChevronUp size={15} />
-                      <span>{t('products.hideGroup')}</span>
-                    </button>
-                  </div>
-
+                {searchResults.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {activeCategory.products.map((prod, idx) =>
-                      renderProductCard(prod, activeCategory, idx)
+                    {searchResults.map(({ product, category }, idx) =>
+                      renderProductCard(product, category, idx)
                     )}
                   </div>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
-          </div>
+                ) : (
+                  <div className="bg-white rounded-3xl p-10 sm:p-12 text-center border border-navy/10 shadow-sm">
+                    <p className="text-gray-600 max-w-lg mx-auto mb-6">{t('products.noResults')}</p>
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-orangeAccent hover:bg-orangeAccent/90 text-white text-sm font-bold transition-colors"
+                    >
+                      <span>{t('products.customFormulaCta')}</span>
+                      <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                )}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="category-grid"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-navy/60 mb-4 text-center sm:text-left">
+                  {t('products.selectGroupHint')}
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {PRODUCT_CATEGORIES.map((cat) => {
+                    const Icon = ICON_MAP[cat.icon] || FlaskConical;
+                    const copy = cat[language] || cat.tr;
+                    const isSelected = activeCategoryId === cat.id;
+
+                    return (
+                      <Fragment key={cat.id}>
+                        <motion.button
+                          ref={(el) => {
+                            categoryButtonRefs.current[cat.id] = el;
+                          }}
+                          type="button"
+                          aria-expanded={isSelected}
+                          whileHover={{ y: -3 }}
+                          whileTap={{ scale: 0.98 }}
+                          onClick={() => handleSelectCategory(cat.id)}
+                          className={`scroll-mt-24 sm:scroll-mt-28 relative text-left rounded-2xl p-5 border transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orangeAccent ${
+                            isSelected
+                              ? 'bg-navy text-white border-navy shadow-xl ring-2 ring-orangeAccent/70'
+                              : 'bg-white text-navy border-navy/10 hover:border-tealAccent/50 shadow-sm hover:shadow-md'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2 mb-3">
+                            <div
+                              className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
+                                isSelected
+                                  ? 'bg-tealAccent text-white'
+                                  : cat.greenChemistry
+                                    ? 'bg-tealAccent/15 text-tealAccent'
+                                    : 'bg-lightGray text-navy'
+                              }`}
+                            >
+                              <Icon size={21} aria-hidden="true" />
+                            </div>
+
+                            <span
+                              className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                                cat.greenChemistry
+                                  ? isSelected
+                                    ? 'bg-emeraldBright text-navyDeep'
+                                    : 'bg-tealAccent/15 text-tealAccent border border-tealAccent/30'
+                                  : isSelected
+                                    ? 'bg-white/15 text-white'
+                                    : 'bg-lightGray text-navy/70'
+                              }`}
+                            >
+                              {copy.badge}
+                            </span>
+                          </div>
+
+                          <h2
+                            className={`font-bold text-sm sm:text-base leading-snug mb-1.5 ${
+                              isSelected ? 'text-white' : 'text-navy'
+                            }`}
+                          >
+                            {copy.title}
+                          </h2>
+
+                          <div
+                            className={`mt-3 flex items-center justify-between text-xs font-semibold ${
+                              isSelected ? 'text-emeraldBright' : 'text-tealAccent'
+                            }`}
+                          >
+                            <span>
+                              {isSelected ? t('products.hideGroup') : t('products.showGroup')}
+                            </span>
+                            {isSelected ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                          </div>
+                        </motion.button>
+
+                        {isSelected && (
+                          <motion.div
+                            key={`panel-${cat.id}`}
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                            className="col-span-full bg-white/70 rounded-3xl p-4 sm:p-6 lg:p-7 border border-tealAccent/25 shadow-lg my-1"
+                          >
+                            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-navy/10 shadow-sm mb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                              <div>
+                                <div className="flex flex-wrap items-center gap-2 mb-2">
+                                  {cat.greenChemistry && (
+                                    <span className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-tealAccent/15 text-tealAccent border border-tealAccent/30">
+                                      <Leaf size={13} aria-hidden="true" />
+                                      {copy.badge}
+                                    </span>
+                                  )}
+                                  <span className="text-xs font-semibold text-gray-500">
+                                    {cat.products.length} {t('products.productsCountSuffix')}
+                                  </span>
+                                </div>
+                                <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-navy">
+                                  {copy.title}
+                                </h2>
+                                <p className="mt-1.5 text-sm sm:text-base text-gray-600 max-w-3xl">
+                                  {copy.subtitle}
+                                </p>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => setActiveCategoryId(null)}
+                                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-lightGray hover:bg-navy hover:text-white text-xs font-bold text-navy transition-colors self-start md:self-center shrink-0 cursor-pointer"
+                              >
+                                <ChevronUp size={15} />
+                                <span>{t('products.hideGroup')}</span>
+                              </button>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                              {cat.products.map((prod, idx) => renderProductCard(prod, cat, idx))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </Fragment>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
     </>
